@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <meta
+      name="description"
+      content="Find a hobby that feels like you. Explore, save, and make a little room for joy."
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>HobbyHunt — Find your next thing</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="HobbyHunt home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M20 3.5 24.7 14l11.4 1.2-8.5 7.8 2.4 11.1L20 28.4 10 34.1l2.4-11.1-8.5-7.8L15.3 14 20 3.5Z" />
+              <circle cx="20" cy="19" r="3.1" />
+            </svg>
+          </span>
+          <span>hobby<span class="brand-accent">hunt</span></span>
+        </a>
+        <label class="global-search" for="search-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path d="m16 16 4.2 4.2" />
+          </svg>
+          <input id="search-input" type="search" aria-label="Search hobbies" placeholder="Find your next thing..." />
+          <span class="search-shortcut" aria-hidden="true">⌘ K</span>
+        </label>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+              <path d="M10 21h4" />
+            </svg>
+            <span class="notification-dot"></span>
+          </button>
+          <button class="profile-button" aria-label="Your profile">S</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar" aria-label="Main navigation">
+          <div class="sidebar-label">MENU</div>
+          <nav class="side-nav">
+            <button class="nav-item is-active" data-view="discover">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 4 4M11 8v6m-3-3h6" />
+              </svg>
+              <span>Discover</span>
+            </button>
+            <button class="nav-item" data-view="saved">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4V4.8Z" />
+              </svg>
+              <span>My hobbies</span>
+              <span class="nav-count" id="saved-count">0</span>
+            </button>
+          </nav>
+
+          <div class="sidebar-label explore-label">EXPLORE BY</div>
+          <nav class="side-categories" id="side-categories" aria-label="Hobby categories"></nav>
+
+          <div class="sidebar-note">
+            <span class="note-sparkle" aria-hidden="true">✦</span>
+            <p>Small joys make a <em>big</em> life.</p>
+            <span class="note-decoration" aria-hidden="true">〰</span>
+          </div>
+          <div class="sidebar-footer">
+            <span class="status-pip"></span>
+            A little more you, every day.
+          </div>
+        </aside>
+
+        <main class="main-content">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-sparkle">✳</span> YOUR LITTLE CORNER OF CURIOSITY</p>
+              <h1 id="page-title">Find your <span>next thing.</span></h1>
+              <p class="welcome-copy" id="page-description">
+                The best time to try something new? Whenever you feel like it.
+              </p>
+            </div>
+            <button class="button button-dark add-hobby-button" data-open-modal>
+              <span class="plus">+</span> Add a hobby
+            </button>
+          </section>
+
+          <section class="feature-banner" aria-label="Daily inspiration">
+            <div class="feature-copy">
+              <span class="feature-kicker"><span></span> A LITTLE NUDGE</span>
+              <h2>Make room for<br /><em>something just yours.</em></h2>
+              <p>Not for the outcome. Not for the likes.<br class="desktop-break" /> Just because it feels good.</p>
+              <button class="feature-link" id="surprise-button">
+                Find my kind of fun
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+              </button>
+            </div>
+            <div class="feature-art" aria-hidden="true">
+              <div class="sun-disc"></div>
+              <div class="art-caption">a reminder to play</div>
+              <div class="art-circle art-circle-one"></div>
+              <div class="art-circle art-circle-two"></div>
+              <div class="plant plant-one">✳</div>
+              <div class="plant plant-two">✿</div>
+              <div class="art-sprig">⌁</div>
+              <div class="art-orbit"></div>
+              <span class="art-star star-one">✦</span>
+              <span class="art-star star-two">✳</span>
+              <span class="art-star star-three">·</span>
+            </div>
+            <div class="feature-index">A NOTE TO SELF</div>
+          </section>
+
+          <section class="category-section">
+            <div class="section-heading">
+              <div>
+                <h2>Wander a little</h2>
+                <p>Follow whatever feels interesting today.</p>
+              </div>
+              <button class="text-button" id="clear-filter">See everything <span>↗</span></button>
+            </div>
+            <div class="category-pills" id="category-pills" aria-label="Filter by category"></div>
+          </section>
+
+          <div class="content-columns">
+            <section class="hobby-section" aria-labelledby="hobby-section-title">
+              <div class="section-heading hobby-heading">
+                <div>
+                  <h2 id="hobby-section-title">A few things to get you going <span class="heading-sparkle">✳</span></h2>
+                  <p id="results-caption">Picked for curious minds like yours.</p>
+                </div>
+                <label class="sort-control" for="sort-select">
+                  <span>Sort by</span>
+                  <select id="sort-select">
+                    <option value="curated">For you</option>
+                    <option value="name">Name</option>
+                    <option value="time">Quick to try</option>
+                  </select>
+                </label>
+              </div>
+              <div class="hobby-grid" id="hobby-grid" aria-live="polite"></div>
+              <div class="empty-state" id="empty-state" hidden>
+                <span>🌿</span>
+                <h3>No hobbies found just yet</h3>
+                <p>Try a different search or make a new little discovery.</p>
+                <button class="button button-dark" data-open-modal>Add your own</button>
+              </div>
+            </section>
+
+            <aside class="week-panel" aria-label="Your hobby activity this week">
+              <div class="week-card">
+                <div class="week-header">
+                  <div>
+                    <span class="panel-eyebrow">YOUR LITTLE WINS</span>
+                    <h3>This week</h3>
+                  </div>
+                  <span class="week-icon" aria-hidden="true">☀</span>
+                </div>
+                <div class="week-total"><span id="weekly-total">0</span> <small>moments of joy</small></div>
+                <div class="week-bars" id="week-bars" aria-label="Weekly activity"></div>
+                <div class="week-footer">
+                  <span>You showed up for yourself.</span>
+                  <span class="week-heart">♥</span>
+                </div>
+              </div>
+              <div class="saved-preview">
+                <div class="preview-heading">
+                  <h3>On your mind <span>♡</span></h3>
+                  <button class="preview-link" data-view="saved">See all</button>
+                </div>
+                <div id="saved-preview-list"></div>
+                <button class="preview-add" data-open-modal><span>+</span> Add something new</button>
+              </div>
+              <div class="quote-card">
+                <span class="quote-mark">“</span>
+                <p>A tiny hobby can make an ordinary day feel like your own.</p>
+                <span class="quote-credit">A LITTLE NOTE TO SELF</span>
+              </div>
+            </aside>
+          </div>
+
+          <footer class="page-footer">
+            <span>Made for the joy of trying. <span>✿</span></span>
+            <span>HobbyHunt <span class="footer-divider">·</span> Find your kind of fun</span>
+          </footer>
+        </main>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="nav-item is-active" data-view="discover">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4M11 8v6m-3-3h6" /></svg>
+          <span>Discover</span>
+        </button>
+        <button class="nav-item" data-view="saved">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4V4.8Z" /></svg>
+          <span>My hobbies</span>
+        </button>
+        <button class="mobile-add" data-open-modal aria-label="Add a hobby">+</button>
+      </nav>
+    </div>
+
+    <dialog class="hobby-dialog" id="hobby-dialog">
+      <form class="hobby-form" id="hobby-form">
+        <div class="dialog-top">
+          <span class="dialog-eyebrow">MAKE IT YOURS</span>
+          <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <h2>Add a little <em>something.</em></h2>
+        <p>There are no rules here. If you like it, it belongs.</p>
+        <label class="form-label" for="hobby-name">What are you into?</label>
+        <input id="hobby-name" name="name" maxlength="60" placeholder="e.g. making tiny terrariums" required />
+        <label class="form-label" for="hobby-category">Pick a corner</label>
+        <select id="hobby-category" name="category" required>
+          <option value="Creative">Creative</option>
+          <option value="Outdoors">Outdoors</option>
+          <option value="Mind & body">Mind & body</option>
+          <option value="Hands-on">Hands-on</option>
+          <option value="Music">Music</option>
+          <option value="Food">Food</option>
+        </select>
+        <label class="form-label" for="hobby-description">A tiny description</label>
+        <textarea id="hobby-description" name="description" rows="3" maxlength="240" placeholder="What's the lovely little idea?" required></textarea>
+        <div class="form-row">
+          <label class="form-field">
+            <span class="form-label">An emoji</span>
+            <input name="emoji" maxlength="8" value="✨" aria-label="Hobby emoji" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">Time for it</span>
+            <input name="time" maxlength="40" placeholder="A little while" />
+          </label>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="button button-dark submit-hobby" type="submit">Add it to my list <span>↗</span></button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
